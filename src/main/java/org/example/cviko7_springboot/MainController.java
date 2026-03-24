@@ -55,6 +55,6 @@ public class MainController {
         if(name != null && !name.isBlank()){
             users.add(new User(name));
         }
-        return "redirect:/";
-    }
+        return "redirect:/";}
 }
+
