@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>detail</title>
+</head>
+<body>
+<h1 th:text="'Hellloo '+ ${user.name}"></h1>
+<p th:text="${user.isAdmin ?  'are you admin' : 'you are not admin'}"></p>
+<hr>
+
+<form th:action="@{/detail/{id}(id=${id})}" method="post">
+  <label>
+    <input type="text" name="name" th:value="${user.name}">
+    <button type="submit" >update</button>
+  </label>
+
+</form>
+<br>
+<div th:if="${user.isAdmin()}">
+<form  th:action="@{/detail/{id}(id=${id})}" method="post">
+  <label>vytvoreni uzivatele</label>
+  <br>
+  <label>
+    <p> jmeno uzivatele</p>
+    <input type="text" name="name" th:value="{user.name}">
+    <br>
+    <label>admin ?</label>
+    <input type="checkbox">
+    <br>
+    <button type="submit"  >create user</button>
+  </label>
+</form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Titulek</title>
+</head>
+<body>
+<h1>Helloo world</h1>
+<ul>
+    <li th:each="user : ${users}" th:text="${user.name}"> </li>
+</ul>
+<hr>
+<ul>
+    <li th:each="user, interator : ${users}">
+        <a th:href="@{/detail/{id}(id=${interator.index})}">
+            <div th:switch="${user.isAdmin()}">
+                <div th:case="true">
+                    <strong th:text="${user.name} + '(admin)'"></strong>
+                </div>
+                <div th:case="false">
+                    <span th:text="${user.name}"></span>
+                </div>
+            </div>
+
+    </a>
+    </li>
+</ul>
+
+</body>
+</html>
